@@ -19,8 +19,10 @@
 
 #if defined(__MINGW32__)
     #define _EXPORT __declspec(dllexport)
-#elif defined(_WIN32) || defined(__unix__) || defined(__APPLE__) // Use .def files for these
+#elif defined(_WIN32) // Use .def files for these
     #define _EXPORT
+#elif defined(__unix__) || defined(__APPLE__)
+    #define _EXPORT __attribute__((visibility("default")))
 #else
     #error "Unknown platform/compiler"
 #endif

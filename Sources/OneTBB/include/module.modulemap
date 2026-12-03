@@ -1,0 +1,19 @@
+module OneTBB {
+  umbrella header "OneTBB/OneTBB.h"
+  textual header "OneTBB/oneapi/tbb/detail/_aligned_space.h"
+  textual header "OneTBB/oneapi/tbb/detail/_assert.h"
+  textual header "OneTBB/oneapi/tbb/detail/_flow_graph_body_impl.h"
+  textual header "OneTBB/oneapi/tbb/detail/_flow_graph_cache_impl.h"
+  textual header "OneTBB/oneapi/tbb/detail/_flow_graph_indexer_impl.h"
+  textual header "OneTBB/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h"
+  textual header "OneTBB/oneapi/tbb/detail/_flow_graph_join_impl.h"
+  textual header "OneTBB/oneapi/tbb/detail/_flow_graph_node_impl.h"
+  textual header "OneTBB/oneapi/tbb/detail/_flow_graph_node_set_impl.h"
+  textual header "OneTBB/oneapi/tbb/detail/_flow_graph_tagged_buffer_impl.h"
+  textual header "OneTBB/oneapi/tbb/detail/_flow_graph_types_impl.h"
+  textual header "OneTBB/oneapi/tbb/detail/_machine.h"
+  textual header "OneTBB/oneapi/tbb/detail/_string_resource.h"
+  textual header "OneTBB/oneapi/tbb/detail/_template_helpers.h"
+  textual header "OneTBB/oneapi/tbb/detail/_utils.h"
+  export *
+}

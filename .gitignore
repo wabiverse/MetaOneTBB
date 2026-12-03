@@ -6,3 +6,9 @@ DerivedData/
 .DS_Store
 Package.resolved
 *.xcuserstate
+xcuserdata/
+__pycache__/
+*.pyc
+*.swp
+.vscode/
+.idea/

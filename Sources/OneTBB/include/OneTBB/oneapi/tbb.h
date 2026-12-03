@@ -1,5 +1,5 @@
 /*
-    Copyright (c) 2005-2021 Intel Corporation
+    Copyright (c) 2005-2023 Intel Corporation
 
     Licensed under the Apache License, Version 2.0 (the "License");
     you may not use this file except in compliance with the License.
@@ -29,13 +29,13 @@
 #include "OneTBB/oneapi/tbb/blocked_range2d.h"
 #include "OneTBB/oneapi/tbb/blocked_range3d.h"
 #if TBB_PREVIEW_BLOCKED_RANGE_ND
-#include "OneTBB/tbb/blocked_rangeNd.h"
+#include "tbb/blocked_rangeNd.h"
 #endif
 #include "OneTBB/oneapi/tbb/cache_aligned_allocator.h"
 #include "OneTBB/oneapi/tbb/combinable.h"
 #include "OneTBB/oneapi/tbb/concurrent_hash_map.h"
 #if TBB_PREVIEW_CONCURRENT_LRU_CACHE
-#include "OneTBB/tbb/concurrent_lru_cache.h"
+#include "tbb/concurrent_lru_cache.h"
 #endif
 #include "OneTBB/oneapi/tbb/collaborative_call_once.h"
 #include "OneTBB/oneapi/tbb/concurrent_priority_queue.h"
@@ -63,6 +63,8 @@
 #include "OneTBB/oneapi/tbb/queuing_rw_mutex.h"
 #include "OneTBB/oneapi/tbb/spin_mutex.h"
 #include "OneTBB/oneapi/tbb/spin_rw_mutex.h"
+#include "OneTBB/oneapi/tbb/mutex.h"
+#include "OneTBB/oneapi/tbb/rw_mutex.h"
 #include "OneTBB/oneapi/tbb/task.h"
 #include "OneTBB/oneapi/tbb/task_arena.h"
 #include "OneTBB/oneapi/tbb/task_group.h"

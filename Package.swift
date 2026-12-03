@@ -1,6 +1,17 @@
 // swift-tools-version: 5.10
 import PackageDescription
 
+// the library carries the name onetbb gives it, so plugins built against a vanilla openusd find it
+// libtbb.12.dylib on apple platforms and tbb12.dll on windows, exactly as onetbb's own build names them,
+// linux gets libtbb.so since swiftpm cannot give a library the libtbb.so.12 soname vanilla uses
+#if os(Windows)
+  let tbbLibrary = "tbb12"
+#elseif os(Linux) || os(Android) || os(OpenBSD)
+  let tbbLibrary = "tbb"
+#else
+  let tbbLibrary = "tbb.12"
+#endif
+
 let package = Package(
   name: "MetaOneTBB",
   platforms: [
@@ -12,7 +23,7 @@ let package = Package(
   ],
   products: [
     .library(
-      name: "OneTBB",
+      name: tbbLibrary,
       type: .dynamic,
       targets: ["OneTBB"]
     ),
@@ -25,6 +36,12 @@ let package = Package(
       name: "OneTBB",
       dependencies: [
         .product(name: "MicrosoftSTL", package: "MetaMicrosoftSTL", condition: .when(platforms: Arch.OS.windows.platform)),
+      ],
+      exclude: [
+        "LICENSE.txt",
+        "README.md",
+        "third-party-programs.txt",
+        "tbb/def",
       ],
       cxxSettings: [
         .define("_XOPEN_SOURCE", to: "1", .when(platforms: Arch.OS.apple.platform)),
