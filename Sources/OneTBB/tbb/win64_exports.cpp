@@ -1,0 +1,118 @@
+/*
+    Copyright (c) 2005-2021 Intel Corporation
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+*/
+
+// what tbb12.dll exports, the same names as def/win64-tbb.def
+// swiftpm can not hand the linker a def file
+
+#if defined(_WIN64)
+
+#pragma comment(linker, "/EXPORT:?assertion_failure@r1@detail@tbb@@YAXPEBDH00@Z")
+#pragma comment(linker, "/EXPORT:?call_itt_notify@r1@detail@tbb@@YAXHPEAX@Z")
+#pragma comment(linker, "/EXPORT:?create_itt_sync@r1@detail@tbb@@YAXPEAXPEB_W1@Z")
+#pragma comment(linker, "/EXPORT:?itt_make_task_group@r1@detail@tbb@@YAXW4itt_domain_enum@d1@23@PEAX_K12W4string_resource_index@d0@23@@Z")
+#pragma comment(linker, "/EXPORT:?itt_task_begin@r1@detail@tbb@@YAXW4itt_domain_enum@d1@23@PEAX_K12W4string_resource_index@d0@23@@Z")
+#pragma comment(linker, "/EXPORT:?itt_task_end@r1@detail@tbb@@YAXW4itt_domain_enum@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?itt_set_sync_name@r1@detail@tbb@@YAXPEAXPEB_W@Z")
+#pragma comment(linker, "/EXPORT:?itt_metadata_str_add@r1@detail@tbb@@YAXW4itt_domain_enum@d1@23@PEAX_KW4string_resource_index@d0@23@PEBD@Z")
+#pragma comment(linker, "/EXPORT:?itt_relation_add@r1@detail@tbb@@YAXW4itt_domain_enum@d1@23@PEAX_KW4itt_relation@d0@23@12@Z")
+#pragma comment(linker, "/EXPORT:?itt_region_begin@r1@detail@tbb@@YAXW4itt_domain_enum@d1@23@PEAX_K12W4string_resource_index@d0@23@@Z")
+#pragma comment(linker, "/EXPORT:?itt_region_end@r1@detail@tbb@@YAXW4itt_domain_enum@d1@23@PEAX_K@Z")
+#pragma comment(linker, "/EXPORT:?itt_metadata_ptr_add@r1@detail@tbb@@YAXW4itt_domain_enum@d1@23@PEAX_KW4string_resource_index@d0@23@1@Z")
+#pragma comment(linker, "/EXPORT:?cache_aligned_allocate@r1@detail@tbb@@YAPEAX_K@Z")
+#pragma comment(linker, "/EXPORT:?cache_aligned_deallocate@r1@detail@tbb@@YAXPEAX@Z")
+#pragma comment(linker, "/EXPORT:?cache_line_size@r1@detail@tbb@@YA_KXZ")
+#pragma comment(linker, "/EXPORT:?allocate_memory@r1@detail@tbb@@YAPEAX_K@Z")
+#pragma comment(linker, "/EXPORT:?deallocate_memory@r1@detail@tbb@@YAXPEAX@Z")
+#pragma comment(linker, "/EXPORT:?is_tbbmalloc_used@r1@detail@tbb@@YA_NXZ")
+#pragma comment(linker, "/EXPORT:?allocate@r1@detail@tbb@@YAPEAXAEAPEAVsmall_object_pool@d1@23@_KAEBUexecution_data@523@@Z")
+#pragma comment(linker, "/EXPORT:?allocate@r1@detail@tbb@@YAPEAXAEAPEAVsmall_object_pool@d1@23@_K@Z")
+#pragma comment(linker, "/EXPORT:?deallocate@r1@detail@tbb@@YAXAEAVsmall_object_pool@d1@23@PEAX_KAEBUexecution_data@523@@Z")
+#pragma comment(linker, "/EXPORT:?deallocate@r1@detail@tbb@@YAXAEAVsmall_object_pool@d1@23@PEAX_K@Z")
+#pragma comment(linker, "/EXPORT:?throw_exception@r1@detail@tbb@@YAXW4exception_id@d0@23@@Z")
+#pragma comment(linker, "/EXPORT:?what@bad_last_alloc@r1@detail@tbb@@UEBAPEBDXZ")
+#pragma comment(linker, "/EXPORT:?what@user_abort@r1@detail@tbb@@UEBAPEBDXZ")
+#pragma comment(linker, "/EXPORT:?what@missing_wait@r1@detail@tbb@@UEBAPEBDXZ")
+#pragma comment(linker, "/EXPORT:?try_acquire@r1@detail@tbb@@YA_NAEAVrtm_mutex@d1@23@AEAVscoped_lock@4523@@Z")
+#pragma comment(linker, "/EXPORT:?acquire@r1@detail@tbb@@YAXAEAVrtm_mutex@d1@23@AEAVscoped_lock@4523@_N@Z")
+#pragma comment(linker, "/EXPORT:?release@r1@detail@tbb@@YAXAEAVscoped_lock@rtm_mutex@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?acquire_writer@r1@detail@tbb@@YAXAEAVrtm_rw_mutex@d1@23@AEAVscoped_lock@4523@_N@Z")
+#pragma comment(linker, "/EXPORT:?acquire_reader@r1@detail@tbb@@YAXAEAVrtm_rw_mutex@d1@23@AEAVscoped_lock@4523@_N@Z")
+#pragma comment(linker, "/EXPORT:?upgrade@r1@detail@tbb@@YA_NAEAVscoped_lock@rtm_rw_mutex@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?downgrade@r1@detail@tbb@@YA_NAEAVscoped_lock@rtm_rw_mutex@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?try_acquire_writer@r1@detail@tbb@@YA_NAEAVrtm_rw_mutex@d1@23@AEAVscoped_lock@4523@@Z")
+#pragma comment(linker, "/EXPORT:?try_acquire_reader@r1@detail@tbb@@YA_NAEAVrtm_rw_mutex@d1@23@AEAVscoped_lock@4523@@Z")
+#pragma comment(linker, "/EXPORT:?release@r1@detail@tbb@@YAXAEAVscoped_lock@rtm_rw_mutex@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?suspend@r1@detail@tbb@@YAXP6AXPEAXPEAUsuspend_point_type@123@@Z0@Z")
+#pragma comment(linker, "/EXPORT:?resume@r1@detail@tbb@@YAXPEAUsuspend_point_type@123@@Z")
+#pragma comment(linker, "/EXPORT:?current_suspend_point@r1@detail@tbb@@YAPEAUsuspend_point_type@123@XZ")
+#pragma comment(linker, "/EXPORT:?notify_waiters@r1@detail@tbb@@YAX_K@Z")
+#pragma comment(linker, "/EXPORT:?spawn@r1@detail@tbb@@YAXAEAVtask@d1@23@AEAVtask_group_context@523@@Z")
+#pragma comment(linker, "/EXPORT:?spawn@r1@detail@tbb@@YAXAEAVtask@d1@23@AEAVtask_group_context@523@G@Z")
+#pragma comment(linker, "/EXPORT:?execute_and_wait@r1@detail@tbb@@YAXAEAVtask@d1@23@AEAVtask_group_context@523@AEAVwait_context@523@1@Z")
+#pragma comment(linker, "/EXPORT:?execution_slot@r1@detail@tbb@@YAGPEBUexecution_data@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?wait@r1@detail@tbb@@YAXAEAVwait_context@d1@23@AEAVtask_group_context@523@@Z")
+#pragma comment(linker, "/EXPORT:?submit@r1@detail@tbb@@YAXAEAVtask@d1@23@AEAVtask_group_context@523@PEAVarena@123@_K@Z")
+#pragma comment(linker, "/EXPORT:?current_context@r1@detail@tbb@@YAPEAVtask_group_context@d1@23@XZ")
+#pragma comment(linker, "/EXPORT:?initialize@r1@detail@tbb@@YAXAEAVtask_group_context@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?destroy@r1@detail@tbb@@YAXAEAVtask_group_context@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?is_group_execution_cancelled@r1@detail@tbb@@YA_NAEAVtask_group_context@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?reset@r1@detail@tbb@@YAXAEAVtask_group_context@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?cancel_group_execution@r1@detail@tbb@@YA_NAEAVtask_group_context@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?capture_fp_settings@r1@detail@tbb@@YAXAEAVtask_group_context@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?max_concurrency@r1@detail@tbb@@YAHPEBVtask_arena_base@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?initialize@r1@detail@tbb@@YAXAEAVtask_arena_base@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?terminate@r1@detail@tbb@@YAXAEAVtask_arena_base@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?execute@r1@detail@tbb@@YAXAEAVtask_arena_base@d1@23@AEAVdelegate_base@523@@Z")
+#pragma comment(linker, "/EXPORT:?wait@r1@detail@tbb@@YAXAEAVtask_arena_base@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?attach@r1@detail@tbb@@YA_NAEAVtask_arena_base@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?isolate_within_arena@r1@detail@tbb@@YAXAEAVdelegate_base@d1@23@_J@Z")
+#pragma comment(linker, "/EXPORT:?enqueue@r1@detail@tbb@@YAXAEAVtask@d1@23@PEAVtask_arena_base@523@@Z")
+#pragma comment(linker, "/EXPORT:?enqueue@r1@detail@tbb@@YAXAEAVtask@d1@23@AEAVtask_group_context@523@PEAVtask_arena_base@523@@Z")
+#pragma comment(linker, "/EXPORT:?numa_node_count@r1@detail@tbb@@YAIXZ")
+#pragma comment(linker, "/EXPORT:?fill_numa_indices@r1@detail@tbb@@YAXPEAH@Z")
+#pragma comment(linker, "/EXPORT:?core_type_count@r1@detail@tbb@@YAI_J@Z")
+#pragma comment(linker, "/EXPORT:?fill_core_type_indices@r1@detail@tbb@@YAXPEAH_J@Z")
+#pragma comment(linker, "/EXPORT:?numa_default_concurrency@r1@detail@tbb@@YAHH@Z")
+#pragma comment(linker, "/EXPORT:?constraints_default_concurrency@r1@detail@tbb@@YAHAEBUconstraints@d1@23@_J@Z")
+#pragma comment(linker, "/EXPORT:?constraints_threads_per_core@r1@detail@tbb@@YAHAEBUconstraints@d1@23@_J@Z")
+#pragma comment(linker, "/EXPORT:?observe@r1@detail@tbb@@YAXAEAVtask_scheduler_observer@d1@23@_N@Z")
+#pragma comment(linker, "/EXPORT:?construct@r1@detail@tbb@@YAXAEAVqueuing_rw_mutex@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?try_acquire@r1@detail@tbb@@YA_NAEAVqueuing_rw_mutex@d1@23@AEAVscoped_lock@4523@_N@Z")
+#pragma comment(linker, "/EXPORT:?acquire@r1@detail@tbb@@YAXAEAVqueuing_rw_mutex@d1@23@AEAVscoped_lock@4523@_N@Z")
+#pragma comment(linker, "/EXPORT:?release@r1@detail@tbb@@YAXAEAVscoped_lock@queuing_rw_mutex@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?upgrade_to_writer@r1@detail@tbb@@YA_NAEAVscoped_lock@queuing_rw_mutex@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?downgrade_to_reader@r1@detail@tbb@@YA_NAEAVscoped_lock@queuing_rw_mutex@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?is_writer@r1@detail@tbb@@YA_NAEBVscoped_lock@queuing_rw_mutex@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?global_control_active_value@r1@detail@tbb@@YA_KH@Z")
+#pragma comment(linker, "/EXPORT:?create@r1@detail@tbb@@YAXAEAVglobal_control@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?destroy@r1@detail@tbb@@YAXAEAVglobal_control@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?get@r1@detail@tbb@@YAXAEAVtask_scheduler_handle@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?finalize@r1@detail@tbb@@YA_NAEAVtask_scheduler_handle@d1@23@_J@Z")
+#pragma comment(linker, "/EXPORT:?set_end_of_input@r1@detail@tbb@@YAXAEAVbase_filter@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?parallel_pipeline@r1@detail@tbb@@YAXAEAVtask_group_context@d1@23@_KAEBVfilter_node@523@@Z")
+#pragma comment(linker, "/EXPORT:?allocate_bounded_queue_rep@r1@detail@tbb@@YAPEAE_K@Z")
+#pragma comment(linker, "/EXPORT:?deallocate_bounded_queue_rep@r1@detail@tbb@@YAXPEAE_K@Z")
+#pragma comment(linker, "/EXPORT:?wait_bounded_queue_monitor@r1@detail@tbb@@YAXPEAVconcurrent_monitor@123@_K_JAEAVdelegate_base@d1@23@@Z")
+#pragma comment(linker, "/EXPORT:?abort_bounded_queue_monitors@r1@detail@tbb@@YAXPEAVconcurrent_monitor@123@@Z")
+#pragma comment(linker, "/EXPORT:?notify_bounded_queue_monitor@r1@detail@tbb@@YAXPEAVconcurrent_monitor@123@_K1@Z")
+#pragma comment(linker, "/EXPORT:?wait_on_address@r1@detail@tbb@@YAXPEAXAEAVdelegate_base@d1@23@_K@Z")
+#pragma comment(linker, "/EXPORT:?notify_by_address@r1@detail@tbb@@YAXPEAX_K@Z")
+#pragma comment(linker, "/EXPORT:?notify_by_address_one@r1@detail@tbb@@YAXPEAX@Z")
+#pragma comment(linker, "/EXPORT:?notify_by_address_all@r1@detail@tbb@@YAXPEAX@Z")
+#pragma comment(linker, "/EXPORT:TBB_runtime_interface_version")
+#pragma comment(linker, "/EXPORT:TBB_runtime_version")
+
+#endif
