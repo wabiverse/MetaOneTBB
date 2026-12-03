@@ -249,6 +249,9 @@ enum {
 // Technically it can be achieved only if xbegin has implicit
 // acquire memory semantics an xend/xabort has release memory semantics on compiler and hardware level.
 // See the article: https://arxiv.org/pdf/1710.04839.pdf
+#if __TBB_TSX_INTRINSICS_PRESENT && (__clang__ || __GNUC__)
+__attribute__((target("rtm")))
+#endif
 static inline unsigned int begin_transaction() {
 #if __TBB_TSX_INTRINSICS_PRESENT
     return _xbegin();
@@ -257,12 +260,18 @@ static inline unsigned int begin_transaction() {
 #endif
 }
 
+#if __TBB_TSX_INTRINSICS_PRESENT && (__clang__ || __GNUC__)
+__attribute__((target("rtm")))
+#endif
 static inline void end_transaction() {
 #if __TBB_TSX_INTRINSICS_PRESENT
     _xend();
 #endif
 }
 
+#if __TBB_TSX_INTRINSICS_PRESENT && (__clang__ || __GNUC__)
+__attribute__((target("rtm")))
+#endif
 static inline void abort_transaction() {
 #if __TBB_TSX_INTRINSICS_PRESENT
     _xabort(speculation_xabort_not_free);
@@ -270,6 +279,9 @@ static inline void abort_transaction() {
 }
 
 #if TBB_USE_ASSERT
+#if __TBB_TSX_INTRINSICS_PRESENT && (__clang__ || __GNUC__)
+__attribute__((target("rtm")))
+#endif
 static inline unsigned char is_in_transaction() {
 #if __TBB_TSX_INTRINSICS_PRESENT
     return _xtest();

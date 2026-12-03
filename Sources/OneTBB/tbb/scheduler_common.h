@@ -236,6 +236,9 @@ inline void prolonged_pause_impl() {
 }
 #endif
 
+#if __TBB_WAITPKG_INTRINSICS_PRESENT && (__clang__ || __GNUC__)
+__attribute__((target("waitpkg")))
+#endif
 inline void prolonged_pause() {
 #if __TBB_WAITPKG_INTRINSICS_PRESENT
     if (governor::wait_package_enabled()) {

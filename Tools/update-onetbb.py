@@ -30,6 +30,30 @@ EXPORT = ("""#elif defined(_WIN32) || defined(__unix__) || defined(__APPLE__) //
     #define _EXPORT __attribute__((visibility("default")))
 """)
 
+# upstream builds for x86 with -mwaitpkg and -mrtm, swiftpm takes no such flags in a dependency,
+# so the few functions that use those instructions ask for them, each is behind a cpu check already
+WAITPKG = ("inline void prolonged_pause() {\n", """#if __TBB_WAITPKG_INTRINSICS_PRESENT && (__clang__ || __GNUC__)
+__attribute__((target("waitpkg")))
+#endif
+inline void prolonged_pause() {
+""")
+RTM = [(f"static inline {function}() {{\n", f"""#if __TBB_TSX_INTRINSICS_PRESENT && (__clang__ || __GNUC__)
+__attribute__((target("rtm")))
+#endif
+static inline {function}() {{
+""") for function in ("unsigned int begin_transaction", "void end_transaction", "void abort_transaction",
+                      "unsigned char is_in_transaction")]
+
+
+def patch(path, replacements):
+  text = open(path).read()
+  for old, new in replacements:
+    if text.count(old) != 1:
+      sys.exit(f"{path} changed upstream, check its patch in this script")
+    text = text.replace(old, new)
+  with open(path, "w") as f:
+    f.write(text)
+
 
 def nested_includes():
   """headers included inside a namespace or an enum, and everything those include in turn,
@@ -101,6 +125,8 @@ def main():
 
   shutil.rmtree(SOURCE, ignore_errors=True)
   copy(os.path.join(upstream, "src", "tbb"), SOURCE, True)
+  patch(os.path.join(SOURCE, "scheduler_common.h"), [WAITPKG])
+  patch(os.path.join(SOURCE, "misc.h"), RTM)
   for name in ("CMakeLists.txt", "tbb.rc"):
     if os.path.exists(os.path.join(SOURCE, name)):
       os.remove(os.path.join(SOURCE, name))
