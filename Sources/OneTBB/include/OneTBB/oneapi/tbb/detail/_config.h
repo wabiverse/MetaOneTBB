@@ -28,7 +28,8 @@
 /* Check which standard library we use. */
 #include <cstddef>
 
-#ifdef __has_include
+// cstddef already has these macros on windows, where swift only takes version in c++20
+#if defined(__has_include) && !defined(_MSC_VER)
 #if __has_include(<version>)
 #include <version>
 #endif
