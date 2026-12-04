@@ -41,6 +41,10 @@
 #define __TBB_DEFINED_NOMINMAX 1
 #endif
 #include <windows.h>
+// windows makes interface a macro, openusd headers that swift imports after this use it as a name
+#if defined(__swift__)
+#undef interface
+#endif
 #if __TBB_DEFINED_NOMINMAX
 #undef NOMINMAX
 #undef __TBB_DEFINED_NOMINMAX
